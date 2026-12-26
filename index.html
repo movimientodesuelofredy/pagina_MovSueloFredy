@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimiento de Suelo FREDY | Maquinaria Pesada en Misiones y Corrientes</title>
+  <meta name="description" content="Soluciones integrales de movimiento de suelo, nivelación, excavación y maquinaria pesada en Misiones y Corrientes. 20 años de trayectoria." />
+  <link rel="icon" type="image/jpeg" href="Logo_Negro.webp" />
+
+  <!-- Google Fonts: Inter y Oswald para un estilo industrial moderno -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              yellow: '#F5B800',
+              amber: '#FFC107',
+              dark: '#111315',
+              card: '#1B1E22',
+              light: '#F4F5F7',
+              border: '#2B3036'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif']
+          },
+          boxShadow: {
+            'glow': '0 0 25px -5px rgba(245, 184, 0, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Micro-interacciones y estilos auxiliares */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fondo hero con gradiente industrial oscuro y textura sutil */
+    .hero-bg {
+      background-image:
+        linear-gradient(105deg, rgba(17, 19, 21, 0.96) 0%, rgba(17, 19, 21, 0.85) 55%, rgba(17, 19, 21, 0.65) 100%),
+    /* Fondo hero base (fallback visual cuando se carga portada.jpeg como <img>) */
+    .hero-bg {
+      background-color: #111315;
+    }
+
+    /* Ocultar scrollbar en tabs de filtro en móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación suave para carrusel */
+    .carousel-slide {
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== NAVBAR FIJA SUPERIOR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-brand-dark/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo circular: carga Logo_Blanco.webp con respaldo "MF" en amarillo -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#F5B800] bg-black shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="Logo_Blanco.webp"
+              alt="Logo Movimiento de Suelo FREDY"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-display font-bold text-lg text-[#F5B800] tracking-tight select-none">MF</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[11px] uppercase tracking-widest text-gray-300 font-medium">Movimiento de Suelo</span>
+            <span class="font-display text-2xl font-bold tracking-wide text-white group-hover:text-brand-yellow transition-colors">FREDY</span>
+          </div>
+        </a>
+
+        <!-- Menú de navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
+          <a href="#inicio" class="text-sm font-medium text-gray-200 hover:text-brand-yellow transition-colors">Inicio</a>
+          <a href="#servicios" class="text-sm font-medium text-gray-200 hover:text-brand-yellow transition-colors">Servicios</a>
+          <a href="#flota" class="text-sm font-medium text-gray-200 hover:text-brand-yellow transition-colors">Flota</a>
+          <a href="#proyectos" class="text-sm font-medium text-gray-200 hover:text-brand-yellow transition-colors">Proyectos</a>
+          <a href="#nosotros" class="text-sm font-medium text-gray-200 hover:text-brand-yellow transition-colors">Nosotros</a>
+          <a href="https://wa.me/5493755419057?text=Hola%20Fabi%C3%A1n%2C%20quisiera%20hacer%20una%20consulta%20por%20servicios%20de%20Movimiento%20de%20Suelo%20FREDY."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-yellow hover:bg-brand-amber text-brand-dark font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 shadow-glow hover:scale-[1.03]">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 005.82 1.48h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.4zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.46-4.44 9.84-9.92 9.84zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </nav>
+
+        <!-- Botón Menú Hamburguesa (Móvil) -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-gray-200 hover:text-brand-yellow hover:bg-white/10 transition-colors">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Menú Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Inicio</a>
+      <a href="#servicios" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Servicios</a>
+      <a href="#flota" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Flota</a>
+      <a href="#proyectos" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Proyectos</a>
+      <a href="#nosotros" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Nosotros</a>
+      <a href="https://wa.me/5493755419057?text=Hola%20Fabi%C3%A1n%2C%20quisiera%20hacer%20una%20consulta%20por%20servicios%20de%20Movimiento%20de%20Suelo%20FREDY."
+         target="_blank" rel="noopener noreferrer"
+         class="mt-3 flex items-center justify-center gap-2 w-full bg-brand-yellow text-brand-dark font-bold py-3 rounded-lg">
+        Consultar por WhatsApp (Fabián)
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. INICIO (HERO) ==================== -->
+    <section id="inicio" class="hero-bg relative overflow-hidden pt-32 pb-20 lg:pt-44 lg:pb-28 text-white">
+      <!-- Imagen de portada real (convoy Scania, camioneta FREDY y maquinaria al atardecer) -->
+      <img
+        src="portada.webp"
+        alt="Convoy de camiones Scania, camioneta con logo de Movimiento de Suelo FREDY y maquinaria pesada al atardecer"
+        class="absolute inset-0 w-full h-full object-cover object-center z-0"
+        onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/1b1e22/f5b800?text=Coloca+tu+foto+portada.jpeg+en+la+misma+carpeta';"
+      />
+      <!-- Overlay degradado oscuro lateral e inferior para legibilidad del texto -->
+      <div
+        class="absolute inset-0 z-0"
+        style="background: linear-gradient(95deg, rgba(17, 19, 21, 0.94) 0%, rgba(17, 19, 21, 0.78) 50%, rgba(17, 19, 21, 0.35) 100%), linear-gradient(to top, rgba(17, 19, 21, 0.95) 0%, rgba(17, 19, 21, 0.15) 40%, rgba(17, 19, 21, 0.45) 100%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl">
+          <!-- Badge 20 años -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-yellow/15 border border-brand-yellow/40 text-brand-yellow text-xs sm:text-sm font-semibold uppercase tracking-wider mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>
+            20 años en el rubro
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6 text-justify">
+            Potencia y Precisión en cada <span class="text-brand-yellow">Movimiento</span>
+          </h1>
+
+          <!--<p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8 text-justify">
+            Soluciones integrales de movimiento de suelo, nivelación, excavación y provisión de maquinaria pesada. Transformamos cualquier terreno para obras civiles, industriales y viales.
+          </p>-->
+
+          <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8 text-justify">
+            Brindamos soluciones integrales en movimiento de suelo, nivelación, excavación y trabajos viales. Contamos con maquinaria propia y experiencia para acompañar proyectos civiles, industriales, rurales y de infraestructura.
+          </p>
+
+          <!-- Puntos clave -->
+          <ul class="grid sm:grid-cols-2 gap-3.5 text-sm sm:text-base text-gray-200 mb-10 text-justify">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Asesoramiento técnico sin cargo. Evaluación in situ y logística de equipos.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-justify">
+              <svg class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Equipamiento moderno y personal capacitado.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-justify">
+              <svg class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Seguimos creciendo y expandiendo nuestros servicios.</span>
+            </li>
+            <li class="flex items-start gap-2.5 text-justify">
+              <svg class="w-5 h-5 text-brand-yellow shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Trabajos en todo Misiones y Corrientes.</span>
+            </li>
+          </ul>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-12">
+            <a href="https://wa.me/5493755419057?text=Hola%20Fabi%C3%A1n%2C%20me%20comunico%20desde%20la%20web%20para%20consultar%20por%20un%20presupuesto."
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-amber text-brand-dark font-bold px-8 py-4 rounded-xl transition-all duration-200 shadow-glow hover:translate-y-[-2px]">
+              Consultar por WhatsApp
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#servicios"
+               class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/25 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-200">
+              Ver Servicios
+            </a>
+          </div>
+
+          <!-- Contacto rápido visible -->
+          <div class="pt-6 border-t border-white/15 flex flex-wrap gap-x-8 gap-y-3 text-sm text-gray-300">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span><strong class="text-white">Fabián:</strong> 3755-419057</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span><strong class="text-white">Fredy:</strong> 3754-469707</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <a href="mailto:movimientodesuelofredy@gmail.com" class="hover:text-brand-yellow transition-colors">movimientodesuelofredy@gmail.com</a>
+              </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea decorativa inferior amarilla -->
+      <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-dark via-brand-yellow to-brand-dark"></div>
+    </section>
+
+    <!-- Sub-bloque: Trayectoria e Integridad -->
+    <section class="bg-brand-card text-white py-14 border-b border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <span class="text-brand-yellow font-semibold uppercase tracking-widest text-xs">Trayectoria e Integridad</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 leading-tight">
+              Oriundos de Misiones, comprometidos con el desarrollo
+            </h2>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed text-justify">
+               <!--<em>Movimiento de Suelo FREDY</em> es una empresa referente en la Zona Centro de la Provincia de Misiones. Con amplia trayectoria y vasta experiencia, nos destacamos por brindar atención personalizada, cordialidad y la máxima eficacia en el uso de maquinaria pesada.-->
+              <em>Movimiento de Suelo FREDY</em> es una empresa misionera con más de 20 años de trayectoria en el rubro. Nos especializamos en trabajos de movimiento de suelo y servicios con maquinaria vial, ofreciendo atención personalizada, compromiso y soluciones adaptadas a cada proyecto.
+              </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SERVICIOS ==================== -->
+    <section id="servicios" class="py-20 lg:py-28 bg-brand-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="inline-block text-brand-yellow bg-brand-dark px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">Nuestros Servicios</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mb-4">Soluciones para cada Obra</h2>
+          <p class="text-gray-600 text-base sm:text-lg">
+            Equipamiento moderno y personal capacitado para llevar a cabo proyectos de cualquier escala con máxima eficiencia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Servicio 1 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17h18M5 17l2-7h10l2 7M9 10V6a2 2 0 012-2h2a2 2 0 012 2v4"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Movimiento de Suelo</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Limpieza de terrenos y rozados, retiro de capa vegetal, árboles y rocas. Preparación de suelos para inicio de cimentaciones y urbanizaciones. Extracción de tierra, té y troncos. Retiro de restos de limpieza y residuos de obra.
+            </p>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 17h16M4 12h16M8 7h8"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Nivelación y Compactación</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Perfilado de terreno con excavadora y compactación vibratoria para lograr las densidades y niveles exigidos.
+            </p>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Excavaciones y Zanjeo</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Excavaciones profundas para piscinas, cimientos, subsuelos, reservorios de agua, tajamares, lagunas, zanjas, drenajes y colocación de tubos.
+            </p>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Apertura y Arreglo de Caminos</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Construcción y conservación de caminos rurales, accesos a chacras, loteos y accesos a obras industriales. Cuneteo y canalización de agua. Entoscado y enripiado.
+            </p>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M4 14l4-6 4 4 4-6 4 8"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Rellenos y Terraplenes</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Provisión, acopio de tosca y transporte de suelo seleccionado, tierra, piedra y balasto para elevación de cotas, bases y terraplenes. Material de canteras y flete con camiones volcadores propios.
+            </p>
+          </article>
+
+          <!-- Servicio 6 -->
+          <article class="reveal bg-white rounded-2xl p-8 border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-brand-yellow/60 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-brand-dark text-brand-yellow flex items-center justify-center mb-6 group-hover:bg-brand-yellow group-hover:text-brand-dark transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-brand-dark mb-3">Demoliciones y Rotura de Roca</h3>
+            <p class="text-gray-600 text-sm leading-relaxed text-justify">
+              Trabajos de demolición de estructuras, plateas y muros, además de servicios de rotura de roca y materiales de alta dureza mediante martillo hidráulico.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FLOTA ==================== -->
+    <section id="flota" class="py-20 lg:py-28 bg-brand-dark text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+          <span class="inline-block text-brand-dark bg-brand-yellow px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">Nuestra Flota</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Maquinaria Propia de Alto Rendimiento</h2>
+          <p class="text-gray-400 text-base sm:text-lg">
+            Equipos modernos operados por personal especializado.
+          </p>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-10" id="fleet-filters">
+          <button data-filter="todos" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-yellow text-brand-dark transition-all">Todos</button>
+          <button data-filter="retroexcavadoras" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all">Retroexcavadoras</button>
+          <button data-filter="retropalas" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all">Retropalas</button>
+          <button data-filter="camiones" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all">Camiones</button>
+          <button data-filter="compactador" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all">Compactador</button>
+          <button data-filter="martillo" class="fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all">Martillo Hidráulico</button>
+        </div>
+
+        <!-- Grid de Equipos (renderizado y filtrable desde JS para fácil mantenimiento) -->
+        <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROYECTOS (GALERÍA DINÁMICA) ==================== -->
+    <section id="proyectos" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="inline-block text-brand-yellow bg-brand-dark px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">Proyectos Realizados</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark">Nuestros Trabajos</h2>
+          </div>
+          <p class="text-gray-600 max-w-md text-sm sm:text-base text-justify">
+            Obras ejecutadas en Misiones y Corrientes. Haz clic en cualquier imagen para ampliarla.
+          </p>
+        </div>
+
+        <!-- Carrusel principal -->
+        <div class="relative rounded-2xl overflow-hidden bg-brand-dark shadow-2xl border border-gray-200 aspect-[16/9] max-h-[560px] group">
+          <div id="carousel-track" class="w-full h-full relative"></div>
+
+          <!-- Botón Anterior -->
+          <button id="prev-slide" type="button" aria-label="Foto anterior" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-brand-dark/70 hover:bg-brand-yellow text-white hover:text-brand-dark flex items-center justify-center backdrop-blur transition-all shadow-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <!-- Botón Siguiente -->
+          <button id="next-slide" type="button" aria-label="Foto siguiente" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-brand-dark/70 hover:bg-brand-yellow text-white hover:text-brand-dark flex items-center justify-center backdrop-blur transition-all shadow-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <!-- Indicadores (puntos) -->
+          <div id="carousel-dots" class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-10"></div>
+        </div>
+
+        <!-- Miniaturas rápidas debajo del carrusel -->
+        <div id="carousel-thumbs" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. NOSOTROS Y FORMULARIO ==================== -->
+    <section id="nosotros" class="py-20 lg:py-28 bg-brand-light border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Columna de Información -->
+          <div class="lg:col-span-5 reveal">
+            <span class="inline-block text-brand-yellow bg-brand-dark px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">Nosotros & Contacto</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-dark mb-4">Hablemos de tu Próxima Obra</h2>
+            <p class="text-gray-700 font-medium text-lg mb-8">
+              Realizamos trabajos en toda la provincia de Misiones y Corrientes.
+            </p>
+
+            <div class="space-y-5">
+              <!-- Ubicación -->
+              <div class="flex items-start gap-4 bg-white p-5 rounded-xl border border-gray-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-yellow flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-dark text-sm uppercase tracking-wider">Ubicación</h3>
+                  <p class="text-gray-600 mt-1">Colonia El Chatón, Leandro N. Alem, Misiones.</p>
+                </div>
+              </div>
+
+              <!-- Teléfonos -->
+              <div class="flex items-start gap-4 bg-white p-5 rounded-xl border border-gray-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-yellow flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-dark text-sm uppercase tracking-wider">Teléfonos / WhatsApp</h3>
+                  <p class="text-gray-700 mt-1">
+                    <a href="https://wa.me/5493755419057" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-brand-yellow transition-colors">3755-419057 (Fabián)</a>
+                    <span class="mx-1.5 text-gray-400">/</span>
+                    <a href="tel:3754469707" class="font-semibold hover:text-brand-yellow transition-colors">3754-469707 (Fredy)</a>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Correo -->
+              <div class="flex items-start gap-4 bg-white p-5 rounded-xl border border-gray-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-yellow flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-dark text-sm uppercase tracking-wider">Correo Electrónico</h3>
+                  <a href="mailto:movimientodesuelofredy@gmail.com" class="text-gray-600 hover:text-brand-dark mt-1 inline-block break-all">movimientodesuelofredy@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- Horarios -->
+              <div class="flex items-start gap-4 bg-white p-5 rounded-xl border border-gray-200/80 shadow-sm">
+                <div class="w-11 h-11 rounded-lg bg-brand-dark text-brand-yellow flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-dark text-sm uppercase tracking-wider">Horarios — Área Administrativa</h3>
+                  <p class="text-gray-600 mt-1">De lunes a sábado de 8:00 hs. a 20:00 hs. | Domingos: cerrado</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Formulario de Consulta Rápida -->
+          <div id="formulario-consulta" class="lg:col-span-7 reveal">
+            <div class="bg-brand-dark text-white rounded-2xl p-8 sm:p-10 shadow-2xl border border-brand-border">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">Consulta Rápida</h3>
+              <p class="text-gray-400 text-sm mb-8 text-justify">Completá el formulario con los datos de tu proyecto y nos pondremos en contacto a través de WhatsApp para asesorarte y coordinar los detalles del trabajo.</p>
+
+              <!-- Caja de mensaje de validación (sin usar alert()) -->
+              <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="nombre" class="block text-sm font-medium text-gray-200 mb-1.5">Nombre completo <span class="text-brand-yellow">*</span></label>
+                    <input id="nombre" name="nombre" type="text" required placeholder="Ej: Juan Pérez"
+                           class="w-full px-4 py-3 rounded-xl bg-brand-card border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-yellow transition-colors" />
+                  </div>
+                  <div>
+                    <label for="telefono" class="block text-sm font-medium text-gray-200 mb-1.5">Teléfono / WhatsApp <span class="text-brand-yellow">*</span></label>
+                    <input id="telefono" name="telefono" type="tel" required placeholder="Ej: 3755 123456"
+                           class="w-full px-4 py-3 rounded-xl bg-brand-card border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-yellow transition-colors" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="ubicacion" class="block text-sm font-medium text-gray-200 mb-1.5">Ubicación de la obra</label>
+                    <input id="ubicacion" name="ubicacion" type="text" placeholder="Ej: Oberá, Misiones"
+                           class="w-full px-4 py-3 rounded-xl bg-brand-card border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-yellow transition-colors" />
+                  </div>
+                  <div>
+                    <label for="servicio" class="block text-sm font-medium text-gray-200 mb-1.5">Servicio de interés</label>
+                    <select id="servicio" name="servicio"
+                            class="w-full px-4 py-3 rounded-xl bg-brand-card border border-brand-border text-white focus:outline-none focus:border-brand-yellow transition-colors">
+                      <option value="Movimiento de Suelo">Movimiento de Suelo</option>
+                      <option value="Remoción">Remoción</option>
+                      <option value="Nivelación">Nivelación</option>
+                      <option value="Compactación">Compactación</option>
+                      <option value="Excavaciones">Excavaciones</option>
+                      <option value="Zanjeo">Zanjeo</option>
+                      <option value="Apertura de Camino">Apertura de Camino</option>
+                      <option value="Arreglo de Camino">Arreglo de Camino</option>
+                      <option value="Rellenos">Rellenos</option>
+                      <option value="Terraplenes">Terraplenes</option>
+                      <option value="Demoliciones">Demoliciones</option>
+                      <option value="Rompe Piedra">Rompe Piedra</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="detalle" class="block text-sm font-medium text-gray-200 mb-1.5">Detalle del trabajo <span class="text-brand-yellow">*</span></label>
+                  <textarea id="detalle" name="detalle" rows="4" required placeholder="Describa brevemente las características del terreno y los plazos requeridos..."
+                            class=" text-justify w-full px-4 py-3 rounded-xl bg-brand-card border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-yellow transition-colors resize-none"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-yellow hover:bg-brand-amber text-brand-dark font-bold text-base py-4 rounded-xl transition-all duration-200 shadow-glow hover:scale-[1.01]">
+                  Enviar mensaje
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="bg-brand-dark text-gray-400 py-10 border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left text-sm">
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="relative w-16 h-16 rounded-full overflow-hidden border-2 border-[#F5B800] bg-black shrink-0 flex items-center justify-center">
+          <img
+            src="Logo_Blanco.webp"
+            alt="Logo Movimiento de Suelo FREDY"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden font-display font-bold text-xl text-[#F5B800] tracking-tight select-none">MF</span>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Movimiento de Suelo</span>
+          <span class="font-display text-2xl font-bold tracking-wide text-white">FREDY</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 md:items-end">
+        <p>© 2026 Movimiento de Suelo FREDY. Todos los derechos reservados. Zona Centro, Misiones, Argentina.</p>
+        <p class="text-gray-500">Diseñado y desarrollado por <span class="text-gray-300 font-medium">Nancy Ganz</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp (Dirigido a Fabián) -->
+  <a href="https://wa.me/5493755419057?text=Hola%20Fabi%C3%A1n%2C%20quisiera%20realizar%20una%20consulta."
+     target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp con Fabián"
+     class="fixed bottom-6 right-6 z-40 w-10 h-10 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-110">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.94 11.94 0 005.82 1.48h.01c6.59 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.51-8.4zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.87 9.87 0 01-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.46-4.44 9.84-9.92 9.84zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Modal Lightbox para ampliar fotos de Proyectos -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4">
+    <button id="lightbox-close" type="button" aria-label="Cerrar vista ampliada" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-brand-yellow text-white hover:text-brand-dark flex items-center justify-center transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="max-w-5xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-white font-medium text-lg mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTEGRADO ==================== -->
+  <script>
+    const WHATSAPP_FABIAN = "5493755419057";
+
+    /**
+     * 1. DATOS DE LA FLOTA
+     * Para colocar tus fotos reales, guarda cada archivo en una carpeta "img/flota/"
+     * y reemplaza la propiedad "imagen" con la ruta correspondiente (ej: "img/flota/excavadora-22t.webp").
+     */
+    const FLOTA_EQUIPOS = [
+      {
+        categoria: "retroexcavadoras",
+        categoriaLabel: "Retroexcavadora",
+        titulo: "Excavadora sobre Orugas (22 Tn)",
+        descripcion: "Potente excavadora hidráulica para movimientos de suelo de gran porte, zanjeos profundos y canteras.",
+        imagen: "img/flota/excavadora22t.webp",
+        archivoRecomendado: "img/flota/excavadora-22tn.webp",
+        specs: [
+          { label: "Peso Operativo", value: "22 Toneladas" },
+          { label: "Potencia", value: "150 HP" },
+          { label: "Capacidad Balde", value: "1 m³" },
+          { label: "Uso Ideal", value: "Grandes excavaciones" }
+        ]
+      },
+      {
+        categoria: "retroexcavadoras",
+        categoriaLabel: "Retroexcavadora",
+        titulo: "Excavadora sobre Orugas (18 Tn)",
+        descripcion: "Versátil excavadora hidráulica ideal para excavaciones medianas, nivelación de terrenos, zanjeos y limpieza de obras.",
+        imagen: "img/flota/excavadora18t.webp",
+        archivoRecomendado: "img/flota/excavadora-18tn.webp",
+        specs: [
+          { label: "Peso Operativo", value: "18 Toneladas" },
+          { label: "Potencia", value: "120 HP" },
+          { label: "Capacidad Balde", value: "0.9 m³" },
+          { label: "Uso Ideal", value: "Medianas excavaciones" }
+        ]
+      },
+      {
+        categoria: "retropalas",
+        categoriaLabel: "Retropala",
+        titulo: "Retropala (Unidad 1)",
+        descripcion: "Versatilidad total para obras urbanas, apertura de cimientos, zanjas de servicios y carga de camiones.",
+        imagen: "img/flota/retropala1.webp",
+        archivoRecomendado: "img/flota/retropala-1.webp",
+        specs: [
+          { label: "Peso Operativo", value: "8.5 Toneladas" },
+          { label: "Potencia", value: "95 HP" },
+          { label: "Capacidad Balde", value: "1 m³ frontal / 0.5 m³ retro" },
+          { label: "Uso Ideal", value: "Obras urbanas" }
+        ]
+      },
+      {
+        categoria: "retropalas",
+        categoriaLabel: "Retropala",
+        titulo: "Retropala (Unidad 2)",
+        descripcion: "Versatilidad total para obras urbanas, apertura de cimientos, zanjas de servicios y carga de camiones.",
+        imagen: "img/flota/retropala2.webp",
+        archivoRecomendado: "img/flota/retropala-2.webp",
+        specs: [
+          { label: "Peso Operativo", value: "8.5 Toneladas" },
+          { label: "Potencia", value: "100 HP" },
+          { label: "Capacidad Balde", value: "1 m³ frontal / 0.5 m³ retro" },
+          { label: "Uso Ideal", value: "Obras urbanas" }
+        ]
+      },
+      {
+        categoria: "camiones",
+        categoriaLabel: "Camión Volcador",
+        titulo: "Camión Volcador 6x4 (Unidad 1)",
+        descripcion: "Transporte de tosca, suelo seleccionado, piedra partida y retiro de escombros de obra.",
+        imagen: "img/flota/volvo.webp",
+        archivoRecomendado: "img/flota/camion-6x4-1.webp",
+        specs: [
+          { label: "Mts. Cúbicos", value: "18" },
+          { label: "Potencia", value: "310 HP" },
+          { label: "Uso Ideal", value: "Flete y traslado" }
+        ]
+      },
+      {
+        categoria: "camiones",
+        categoriaLabel: "Camión Volcador",
+        titulo: "Camión Volcador 6x4 (Unidad 2)",
+        descripcion: "Transporte de tosca, suelo seleccionado, piedra partida y retiro de escombros de obra.",
+        imagen: "img/flota/scania.webp",
+        archivoRecomendado: "img/flota/camion-6x4-2.webp",
+        specs: [
+          { label: "Mts. Cúbicos", value: "18" },
+          { label: "Potencia", value: "310 HP" },
+          { label: "Uso Ideal", value: "Flete y traslado" }
+        ]
+      },
+      {
+        categoria: "compactador",
+        categoriaLabel: "Compactador",
+        titulo: "Vibro Compactador",
+        descripcion: "Vibro compactador con pata de cabra y liso.",
+        imagen: "img/flota/compactador.webp",
+        archivoRecomendado: "img/flota/compactador.webp",
+        specs: [
+          { label: "Peso Operativo", value: "14 Toneladas" },
+          { label: "Uso Ideal", value: "Caminos" }
+        ]
+      },
+      {
+        categoria: "martillo",
+        categoriaLabel: "Martillo Hidráulico",
+        titulo: "Martillo Hidráulico",
+        descripcion: "Rotura de rocas.",
+        imagen: "img/flota/martillo.webp",
+        archivoRecomendado: "img/flota/martillo-hidraulico.webp",
+        specs: [
+          { label: "Peso Operativo", value: "1.200 kilos" },
+          { label: "Presión", value: "170 bar" }
+        ]
+      }
+    ];
+
+
+    /**
+     * 2. GALERÍA DE PROYECTOS (CONFIGURACIÓN FÁCIL DE ACTUALIZAR)
+     * Para actualizar con tus fotos reales desde una carpeta local:
+     *   1) Guarda las fotos en la carpeta: img/proyectos/
+     *   2) Agrega o edita un objeto en el arreglo PROYECTOS_FOTOS usando:
+     *      src: "img/proyectos/nombre-de-tu-foto.webp"
+     */
+    const PROYECTOS_FOTOS = [
+      {
+        titulo: "Relleno, nivelación y compactación de suelo",
+        descripcion: "Preparamos cada terreno con precisión y compromiso, garantizando bases firmes y superficies niveladas para cada proyecto.",
+        src: "img/proyectos/relleno.webp"
+      },
+      {
+        titulo: "Limpieza en general",
+        descripcion: "Limpieza de rozados y extracción de troncos.",
+        src: "img/proyectos/rosado.webp"
+      },
+      {
+        titulo: "Caminos y movimiento de suelo",
+        descripcion: "Trabajo coordinado de excavadoras, retropala y rodillo compactador en zona rural.",
+        src: "img/proyectos/caminos.webp"
+      },
+      {
+        titulo: "Colocación de tubos",
+        descripcion: "Zanjeo de precisión y colocación de tubos para drenajes y canalización.",
+        src: "img/proyectos/colocacionTubos.webp"
+      },
+      {
+        titulo: "Lagunas",
+        descripcion: "Construcción de lagunas, tajamares y reservorios de agua.",
+        src: "img/proyectos/tajamar.webp"
+      }
+    ];
+
+    /* ----- Renderizado y filtrado de la Flota ----- */
+    function renderFleet(filter = "todos") {
+      const grid = document.getElementById("fleet-grid");
+      const items = filter === "todos"
+        ? FLOTA_EQUIPOS
+        : FLOTA_EQUIPOS.filter(eq => eq.categoria === filter);
+
+      grid.innerHTML = items.map(eq => {
+        const specsHtml = eq.specs.map(s => `
+          <div class="flex items-center justify-between text-sm py-1.5 border-b border-white/5 last:border-b-0">
+            <span class="text-gray-400">${s.label}</span>
+            <span class="font-semibold text-white text-right">${s.value}</span>
+          </div>
+        `).join("");
+
+        return `
+          <article class="bg-brand-card rounded-2xl overflow-hidden border border-brand-border hover:border-brand-yellow/60 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/10] bg-black/40 overflow-hidden group">
+              <img src="${eq.imagen}" alt="${eq.titulo}" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 bg-brand-yellow text-brand-dark text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                ${eq.categoriaLabel}
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-display text-2xl font-bold text-white mb-2">${eq.titulo}</h3>
+              <p class="text-gray-400 text-sm text-justify mb-4">${eq.descripcion}</p>
+              <div class="bg-brand-dark/70 rounded-xl p-4 border border-white/5 mt-auto">
+                ${specsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".fleet-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fleet-btn").forEach(b => {
+          b.className = "fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-card text-gray-300 border border-brand-border hover:border-brand-yellow hover:text-white transition-all";
+        });
+        btn.className = "fleet-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-yellow text-brand-dark transition-all";
+        renderFleet(btn.dataset.filter);
+      });
+    });
+
+    /* ----- Carrusel de Proyectos + Lightbox ----- */
+    let currentSlide = 0;
+    let carouselTimer = null;
+
+    function initCarousel() {
+      const track = document.getElementById("carousel-track");
+      const dots = document.getElementById("carousel-dots");
+      const thumbs = document.getElementById("carousel-thumbs");
+
+      track.innerHTML = PROYECTOS_FOTOS.map((foto, i) => `
+        <div class="carousel-slide absolute inset-0 cursor-zoom-in ${i === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}"
+             data-index="${i}">
+          <img src="${foto.src}" alt="${foto.titulo}" class="w-full h-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-6 sm:p-8 pt-16">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${foto.titulo}</h3>
+            <p class="text-gray-200 text-sm sm:text-base mt-1 max-w-2xl">${foto.descripcion}</p>
+          </div>
+        </div>
+      `).join("");
+
+      dots.innerHTML = PROYECTOS_FOTOS.map((_, i) => `
+        <button type="button" aria-label="Ir a foto ${i + 1}"
+                class="dot-btn h-2.5 rounded-full transition-all ${i === 0 ? 'w-8 bg-brand-yellow' : 'w-2.5 bg-white/50 hover:bg-white'}"
+                data-index="${i}"></button>
+      `).join("");
+
+      thumbs.innerHTML = PROYECTOS_FOTOS.map((foto, i) => `
+        <button type="button" data-index="${i}"
+                class="thumb-btn relative rounded-xl overflow-hidden aspect-[16/10] border-2 transition-all ${i === 0 ? 'border-brand-yellow opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}">
+          <img src="${foto.src}" alt="${foto.titulo}" class="w-full h-full object-cover" />
+          <span class="absolute inset-x-0 bottom-0 bg-black/70 text-white text-[11px] font-medium px-2 py-1 truncate">${foto.titulo}</span>
+        </button>
+      `).join("");
+
+      // Eventos
+      track.querySelectorAll(".carousel-slide").forEach(el => {
+        el.addEventListener("click", () => openLightbox(parseInt(el.dataset.index, 10)));
+      });
+      dots.querySelectorAll(".dot-btn").forEach(el => {
+        el.addEventListener("click", () => goToSlide(parseInt(el.dataset.index, 10)));
+      });
+      thumbs.querySelectorAll(".thumb-btn").forEach(el => {
+        el.addEventListener("click", () => goToSlide(parseInt(el.dataset.index, 10)));
+      });
+
+      document.getElementById("prev-slide").addEventListener("click", () => goToSlide(currentSlide - 1));
+      document.getElementById("next-slide").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+      startAutoPlay();
+    }
+
+    function goToSlide(index) {
+      const total = PROYECTOS_FOTOS.length;
+      currentSlide = (index + total) % total;
+
+      document.querySelectorAll(".carousel-slide").forEach((slide, i) => {
+        slide.classList.toggle("opacity-100", i === currentSlide);
+        slide.classList.toggle("z-10", i === currentSlide);
+        slide.classList.toggle("opacity-0", i !== currentSlide);
+        slide.classList.toggle("z-0", i !== currentSlide);
+        slide.classList.toggle("pointer-events-none", i !== currentSlide);
+      });
+
+      document.querySelectorAll(".dot-btn").forEach((dot, i) => {
+        dot.className = `dot-btn h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-8 bg-brand-yellow' : 'w-2.5 bg-white/50 hover:bg-white'}`;
+      });
+
+      document.querySelectorAll(".thumb-btn").forEach((thumb, i) => {
+        thumb.className = `thumb-btn relative rounded-xl overflow-hidden aspect-[16/10] border-2 transition-all ${i === currentSlide ? 'border-brand-yellow opacity-100' : 'border-transparent opacity-60 hover:opacity-100'}`;
+      });
+
+      startAutoPlay();
+    }
+
+    function startAutoPlay() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+    }
+
+    /* ----- Lightbox ----- */
+    function openLightbox(index) {
+      const foto = PROYECTOS_FOTOS[index];
+      const modal = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = foto.src;
+      document.getElementById("lightbox-img").alt = foto.titulo;
+      document.getElementById("lightbox-caption").textContent = `${foto.titulo} — ${foto.descripcion}`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightbox");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+
+    /* ----- Menú Móvil ----- */
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !isHidden);
+      iconOpen.classList.toggle("hidden", isHidden);
+      iconClose.classList.toggle("hidden", !isHidden);
+    }
+
+    mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => {
+        if (!mobileMenu.classList.contains("hidden")) toggleMobileMenu();
+      });
+    });
+
+    /* ----- Formulario de Consulta Rápida -> WhatsApp Fabián ----- */
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("form-feedback");
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const ubicacion = document.getElementById("ubicacion").value.trim();
+      const servicio = document.getElementById("servicio").value;
+      const detalle = document.getElementById("detalle").value.trim();
+
+      if (!nombre || !telefono || !detalle) {
+        feedback.textContent = "Por favor, completa todos los campos obligatorios marcados con *.";
+        feedback.className = "mb-6 p-4 rounded-xl text-sm font-medium bg-red-500/20 border border-red-500/40 text-red-200";
+        return;
+      }
+
+      const mensaje = [
+        "Hola Fabián, envío una consulta desde la web de Movimiento de Suelo FREDY:",
+        `• *Nombre:* ${nombre}`,
+        `• *Teléfono/WhatsApp:* ${telefono}`,
+        ubicacion ? `• *Ubicación de la Obra:* ${ubicacion}` : null,
+        `• *Servicio de Interés:* ${servicio}`,
+        `• *Detalle del Trabajo:* ${detalle}`
+      ].filter(Boolean).join("\n");
+
+      feedback.textContent = "¡Listo! Abriendo WhatsApp para enviar tu consulta a Fabián...";
+      feedback.className = "mb-6 p-4 rounded-xl text-sm font-medium bg-emerald-500/20 border border-emerald-500/40 text-emerald-200";
+
+      const url = `https://wa.me/${WHATSAPP_FABIAN}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    /* ----- Animación suave al hacer scroll (IntersectionObserver) ----- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    /* ----- Inicialización ----- */
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFleet("todos");
+      initCarousel();
+    });
+  </script>
+</body>
+</html>
